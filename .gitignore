@@ -30,6 +30,13 @@ yarn-debug.log*
 yarn-error.log*
 .pnpm-debug.log*
 
+# logs
+logs/
+*.log
+
+# playwright mcp 세션 아티팩트
+.playwright-mcp/
+
 # env files (can opt-in for committing if needed)
 .env*
 
