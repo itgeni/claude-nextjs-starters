@@ -13,6 +13,13 @@ export const metadata: Metadata = {
   description: "서비스 이용 현황 및 주요 지표를 확인합니다",
 }
 
+interface Metric {
+  label: string
+  value: string
+  change: string
+  trend: "up" | "down"
+}
+
 // 샘플 트래픽 데이터 (실제 서비스에서는 DB/API에서 fetch)
 const trafficData = [
   { page: "/", views: 4_823, uniqueVisitors: 3_102, bounceRate: "38%" },
@@ -23,7 +30,7 @@ const trafficData = [
 ]
 
 // 주요 지표
-const metrics = [
+const metrics: Metric[] = [
   { label: "이번 주 방문자", value: "8,241", change: "+14.2%", trend: "up" },
   { label: "평균 세션 시간", value: "4m 32s", change: "+0.8%", trend: "up" },
   { label: "이탈률", value: "37.4%", change: "-2.1%", trend: "down" },
@@ -72,10 +79,10 @@ export default function AnalyticsPage() {
             <table className="w-full text-sm">
               <thead>
                 <tr className="border-b border-border text-muted-foreground">
-                  <th className="text-left py-3 pr-4 font-medium">페이지</th>
-                  <th className="text-right py-3 pr-4 font-medium">페이지뷰</th>
-                  <th className="text-right py-3 pr-4 font-medium">순 방문자</th>
-                  <th className="text-right py-3 font-medium">이탈률</th>
+                  <th scope="col" className="text-left py-3 pr-4 font-medium">페이지</th>
+                  <th scope="col" className="text-right py-3 pr-4 font-medium">페이지뷰</th>
+                  <th scope="col" className="text-right py-3 pr-4 font-medium">순 방문자</th>
+                  <th scope="col" className="text-right py-3 font-medium">이탈률</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-border">
@@ -121,8 +128,8 @@ export default function AnalyticsPage() {
                 </span>
                 <div className="flex-1 h-2 bg-muted rounded-full overflow-hidden">
                   <div
-                    className="h-full bg-primary rounded-full"
-                    style={{ width: `${item.percent}%` }}
+                    className="h-full bg-primary rounded-full [width:var(--bar-w)]"
+                    style={{ "--bar-w": `${item.percent}%` } as React.CSSProperties}
                   />
                 </div>
                 <span className="w-12 text-right text-sm font-medium shrink-0">

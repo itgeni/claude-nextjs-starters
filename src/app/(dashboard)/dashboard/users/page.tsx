@@ -13,8 +13,17 @@ export const metadata: Metadata = {
   description: "등록된 사용자 목록을 확인하고 관리합니다",
 }
 
+interface User {
+  id: string
+  name: string
+  email: string
+  role: "관리자" | "에디터" | "사용자"
+  joinedAt: string
+  status: "활성" | "비활성"
+}
+
 // 샘플 사용자 데이터 (실제 서비스에서는 DB/API에서 fetch)
-const users = [
+const users: User[] = [
   { id: "1", name: "김철수", email: "kim@example.com", role: "관리자", joinedAt: "2024-01-15", status: "활성" },
   { id: "2", name: "이영희", email: "lee@example.com", role: "사용자", joinedAt: "2024-02-03", status: "활성" },
   { id: "3", name: "박지민", email: "park@example.com", role: "사용자", joinedAt: "2024-03-20", status: "비활성" },
@@ -22,7 +31,7 @@ const users = [
   { id: "5", name: "정수아", email: "jung@example.com", role: "사용자", joinedAt: "2024-05-17", status: "활성" },
 ]
 
-const roleVariant: Record<string, "default" | "secondary" | "outline"> = {
+const roleVariant: Record<User["role"], "default" | "secondary" | "outline"> = {
   관리자: "default",
   에디터: "secondary",
   사용자: "outline",
@@ -75,11 +84,11 @@ export default function UsersPage() {
             <table className="w-full text-sm">
               <thead>
                 <tr className="border-b border-border text-muted-foreground">
-                  <th className="text-left py-3 pr-4 font-medium">이름</th>
-                  <th className="text-left py-3 pr-4 font-medium">이메일</th>
-                  <th className="text-left py-3 pr-4 font-medium">역할</th>
-                  <th className="text-left py-3 pr-4 font-medium">가입일</th>
-                  <th className="text-left py-3 font-medium">상태</th>
+                  <th scope="col" className="text-left py-3 pr-4 font-medium">이름</th>
+                  <th scope="col" className="text-left py-3 pr-4 font-medium">이메일</th>
+                  <th scope="col" className="text-left py-3 pr-4 font-medium">역할</th>
+                  <th scope="col" className="text-left py-3 pr-4 font-medium">가입일</th>
+                  <th scope="col" className="text-left py-3 font-medium">상태</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-border">
@@ -88,7 +97,7 @@ export default function UsersPage() {
                     <td className="py-3 pr-4 font-medium">{user.name}</td>
                     <td className="py-3 pr-4 text-muted-foreground">{user.email}</td>
                     <td className="py-3 pr-4">
-                      <Badge variant={roleVariant[user.role] ?? "outline"}>
+                      <Badge variant={roleVariant[user.role]}>
                         {user.role}
                       </Badge>
                     </td>
