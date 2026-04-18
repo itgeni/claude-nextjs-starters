@@ -6,6 +6,7 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card"
+import { NotificationSettings } from "@/components/dashboard/notification-settings"
 
 export const metadata: Metadata = {
   title: "설정",
@@ -65,31 +66,7 @@ export default function SettingsPage() {
           <CardDescription>이메일 및 서비스 알림 수신 여부를 설정합니다.</CardDescription>
         </CardHeader>
         <CardContent>
-          <div className="space-y-4">
-            {[
-              { label: "신규 가입 알림", desc: "새 사용자가 가입하면 이메일로 알립니다", enabled: true },
-              { label: "주간 리포트", desc: "매주 월요일 서비스 현황 요약을 발송합니다", enabled: true },
-              { label: "보안 경고", desc: "비정상적인 접근 시도를 즉시 알립니다", enabled: true },
-              { label: "마케팅 수신", desc: "업데이트 및 프로모션 소식을 발송합니다", enabled: false },
-            ].map((item) => (
-              <div
-                key={item.label}
-                className="flex items-start justify-between py-3 border-b border-border last:border-0"
-              >
-                <div className="space-y-0.5">
-                  <p className="text-sm font-medium">{item.label}</p>
-                  <p className="text-xs text-muted-foreground">{item.desc}</p>
-                </div>
-                <div
-                  className={`mt-0.5 w-9 h-5 rounded-full flex items-center shrink-0 ${
-                    item.enabled ? "bg-primary justify-end" : "bg-muted justify-start"
-                  }`}
-                >
-                  <div className="w-4 h-4 rounded-full bg-white mx-0.5 shadow-sm" />
-                </div>
-              </div>
-            ))}
-          </div>
+          <NotificationSettings />
         </CardContent>
       </Card>
 
