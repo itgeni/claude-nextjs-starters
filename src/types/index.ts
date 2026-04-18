@@ -7,6 +7,13 @@ export interface NavLink {
   icon?: LucideIcon
 }
 
+// 대시보드 전용 내비게이션 링크 타입 (icon 필수)
+export interface DashboardNavLink {
+  label: string
+  href: string
+  icon: LucideIcon
+}
+
 // 통계 카드 데이터 타입
 export interface StatCard {
   title: string

@@ -31,7 +31,7 @@ export function Sidebar() {
 
       {/* 하단 버전 정보 */}
       <div className="p-4">
-        <p className="text-xs text-sidebar-foreground/50">v1.0.0</p>
+        <p className="text-xs text-sidebar-foreground/50">v{APP_CONFIG.version}</p>
       </div>
     </aside>
   )
