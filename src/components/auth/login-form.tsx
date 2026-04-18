@@ -57,10 +57,9 @@ export function LoginForm() {
   const { isSubmitting } = form.formState
 
   // 실제 구현 시 Server Action 또는 API 라우트와 연동
-  async function onSubmit(values: LoginFormValues) {
+  async function onSubmit(_values: LoginFormValues) {
     try {
       // TODO: 인증 API 연동
-      console.log("로그인 시도:", values.email)
       await new Promise((resolve) => setTimeout(resolve, 1000)) // 데모용 딜레이
       toast.success("로그인 성공!")
     } catch {

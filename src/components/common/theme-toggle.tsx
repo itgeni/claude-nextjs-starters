@@ -7,13 +7,13 @@ import { Button } from "@/components/ui/button"
 // 다크/라이트 모드 전환 버튼
 // next-themes의 useTheme을 활용해 플래시(flash) 없이 테마 전환
 export function ThemeToggle() {
-  const { theme, setTheme } = useTheme()
+  const { resolvedTheme, setTheme } = useTheme()
 
   return (
     <Button
       variant="ghost"
       size="icon"
-      onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
+      onClick={() => setTheme(resolvedTheme === "dark" ? "light" : "dark")}
       aria-label="테마 전환"
     >
       {/* 라이트 모드에서 표시 */}

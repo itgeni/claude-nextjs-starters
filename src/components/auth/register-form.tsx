@@ -72,10 +72,9 @@ export function RegisterForm() {
   const { isSubmitting } = form.formState
 
   // 실제 구현 시 Server Action 또는 API 라우트와 연동
-  async function onSubmit(values: RegisterFormValues) {
+  async function onSubmit(_values: RegisterFormValues) {
     try {
       // TODO: 회원가입 API 연동
-      console.log("회원가입 시도:", values.email)
       await new Promise((resolve) => setTimeout(resolve, 1000)) // 데모용 딜레이
       toast.success("회원가입이 완료되었습니다!")
     } catch {

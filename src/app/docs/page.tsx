@@ -25,8 +25,10 @@ const SECTIONS = [
   { id: "architecture", label: "아키텍처 패턴" },
 ]
 
+type BadgeVariant = "default" | "secondary" | "outline"
+
 // 기술 스택 목록
-const TECH_STACK = [
+const TECH_STACK: Array<{ name: string; desc: string; color: BadgeVariant }> = [
   { name: "Next.js 16", desc: "App Router 기반 풀스택 프레임워크", color: "default" },
   { name: "React 19", desc: "서버·클라이언트 컴포넌트 분리", color: "secondary" },
   { name: "TypeScript", desc: "strict 모드, any 타입 금지", color: "outline" },
@@ -35,7 +37,7 @@ const TECH_STACK = [
   { name: "Zustand", desc: "경량 전역 상태 관리", color: "default" },
   { name: "React Hook Form", desc: "성능 최적화 폼 라이브러리", color: "secondary" },
   { name: "Zod", desc: "TypeScript 스키마 유효성 검사", color: "outline" },
-] as const
+]
 
 // 코드 블록 컴포넌트
 function CodeBlock({ code, lang = "bash" }: { code: string; lang?: string }) {
@@ -186,7 +188,7 @@ NEXTAUTH_URL=http://localhost:3000`}
                     <Card key={tech.name}>
                       <CardHeader>
                         <div className="flex items-center gap-2">
-                          <Badge variant={tech.color as "default" | "secondary" | "outline"}>
+                          <Badge variant={tech.color}>
                             {tech.name}
                           </Badge>
                         </div>
