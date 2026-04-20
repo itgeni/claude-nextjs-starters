@@ -37,6 +37,10 @@ logs/
 # playwright mcp 세션 아티팩트
 .playwright-mcp/
 
+# Claude Code 로컬 전용 파일
+.claude/agent-memory/
+.claude/settings.local.json
+
 # env files (can opt-in for committing if needed)
 .env*
 
